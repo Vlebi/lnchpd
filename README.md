@@ -7,7 +7,6 @@ A compact, custom-designed USB-MIDI controller built for live DJ performance, sa
 - **USB-MIDI:** Works out of the box with any DAW without requiring custom drivers (I think so).
 - **Multi-Page:** 4 dynamic performance pads that switch their uses by paging, providing lots of features from a compact size.
 - **4-Track Looper:** Dedicated loop page where each pad handles its own loop track (Record, Playback, Stop, and Long-Press Erase). Supports cross-page recording.
-- **Hardware Design:** Built on a 2-layer 57mm x 62.1mm PCB with a copper ground pour (might need to let this one go for budget purposes) and TACTR-12x12x7.5 tactile switches.
 
 <img width="1850" height="1267" alt="image" src="https://github.com/user-attachments/assets/c37b9dcb-8b7b-4ff3-b91f-333e10884d75" />
 
