@@ -35,7 +35,7 @@ A compact, custom-designed USB-MIDI controller built for live DJ performance, sa
 |------|----:|----------|----------:|-----------:|------|
 | Raspberry Pi Pico (RPI-PICO) | 1 | HESTORE | $6.00 | $6.00 | [Link](https://www.hestore.hu/prod_10041243.html) |
 | Tactile switch TACTR-12x12x7.5 (THT) | 8 | HESTORE | $0.22 | $1.76 | [Link](https://www.hestore.hu/prod_10042038.html) |
-| PCB (2-layer FR4, 57mm x 62.1mm) | 1 | NextPCB | $1.57 | $1.57 | [Link](https://www.nextpcb.com/) |
+| PCB | 1 | NextPCB | $1.57 | $1.57 | [Link](https://www.nextpcb.com/) |
 | Estimated total shipping | 1 | | | $23.50 | |
 | **Total** | | | | **$32.83** | |
 
