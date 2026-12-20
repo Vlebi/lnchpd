@@ -42,6 +42,6 @@ A compact, custom-designed USB-MIDI controller built for live DJ performance, sa
 
 1. Flash MicroPython 1.23 or newer onto the Pico.
 2. Connect your Pico via USB.
-3. Install the MIDI library, which is not built into MicroPython: `mpremote mip install usb-device-midi` (or copy this repo's `lib/` folder onto the Pico).
+3. Install the MIDI library, which is not built into MicroPython: `mpremote mip install usb-device-midi`
 4. Copy the `main.py` script and save it directly onto the Pico as `main.py` so it boots automatically.
 5. Open your music software's MIDI settings, enable the Pico as an active input device, and map it.
