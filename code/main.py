@@ -1,20 +1,21 @@
 import time
 from machine import Pin
-import usb_midi
+import usb.device
+from usb.device.midi import MIDIInterface
 
+midi = MIDIInterface()
+usb.device.get().init(midi, builtin_driver=True)
 
 PIN_NUMBERS = [0, 1, 2, 3, 4, 5, 6, 7]
 buttons = [Pin(p, Pin.IN, Pin.PULL_UP) for p in PIN_NUMBERS]
 
-#Pages & Instrument Mappings
 PAGE_NAMES = ["Drums", "Sound FX", "4-Track Looper", "Synth / Piano"]
-current_page = 0  #0: Drums, 1: SFX, 2: Looper, 3: Synth
+current_page = 0
 
-DRUM_NOTES  = [36, 38, 42, 39]  # Kick, Snare, Closed HH, Clap
-SFX_NOTES   = [60, 62, 64, 65]  # Sample triggers
-SYNTH_NOTES = [60, 62, 64, 67]  # C4, D4, E4, G4
+DRUM_NOTES  = [36, 38, 42, 39]
+SFX_NOTES   = [60, 62, 64, 65]
+SYNTH_NOTES = [60, 62, 64, 67]
 
-#states: 0 = IDLE, 1 = RECORDING, 2 = PLAYING, 3 = STOPPED
 track_states = [0, 0, 0, 0]
 track_events = [[], [], [], []]
 track_start_ticks = [0, 0, 0, 0]
@@ -27,8 +28,16 @@ last_states = [1 for _ in buttons]
 press_start_time = [0 for _ in buttons]
 
 def send_midi(status, note, velocity):
-    msg = bytes([status, note, velocity])
-    usb_midi.ports[0].write(msg)
+    if not midi.is_open():
+        return
+    ch = status & 0x0F
+    kind = status & 0xF0
+    if kind == 0x90:
+        midi.note_on(ch, note, velocity)
+    elif kind == 0x80:
+        midi.note_off(ch, note, velocity)
+    else:
+        midi.control_change(ch, note, velocity)
 
 print("Initialized ")
 
@@ -37,7 +46,7 @@ while True:
     
     
     for t in range(4):
-        if track_states[t] == 2 and track_duration_ms[t] > 0:  # PLAYING
+        if track_states[t] == 2 and track_duration_ms[t] > 0:
             elapsed = time.ticks_diff(current_time, playback_start_ticks[t])
             if elapsed >= track_duration_ms[t]:
                 playback_start_ticks[t] = current_time
@@ -54,7 +63,7 @@ while True:
         state = btn.value()
         
         if state != last_states[i]:
-            time.sleep_ms(15)  # Debounce
+            time.sleep_ms(15)
             if btn.value() == state:
                 
                 
@@ -86,21 +95,17 @@ while True:
                                     rel_time = time.ticks_diff(current_time, track_start_ticks[t])
                                     track_events[t].append((rel_time, status, note, velocity))
 
-                    # Button 5: Page Switcher
                     elif i == 4:
                         current_page = (current_page + 1) % 4
                         print(f"Switched to Page {current_page}: {PAGE_NAMES[current_page]}")
 
-                    # Button 6: Global Looper Control
                     elif i == 5:
                         pass  
 
-                    # Button 7: FX 1 Control Change
                     elif i == 6:
                         send_midi(0xB0, 16, 127)
                         print("FX 1 (CC 16) On")
 
-                    # Button 8: FX 2 Control Change
                     elif i == 7:
                         send_midi(0xB0, 17, 127)
                         print("FX 2 (CC 17) On")
@@ -144,7 +149,7 @@ while True:
                             else:
                                 note = SYNTH_NOTES[i]
                                 
-                            status = 0x80  # Note Off
+                            status = 0x80
                             velocity = 0
                             send_midi(status, note, velocity)
                             
@@ -154,7 +159,6 @@ while True:
                                     rel_time = time.ticks_diff(current_time, track_start_ticks[t])
                                     track_events[t].append((rel_time, status, note, velocity))
 
-                    # Button 6: Global Looper Command Release
                     elif i == 5:
                         if press_duration > 1000: 
                             for t in range(4):
@@ -165,12 +169,10 @@ while True:
                         else:
                             print("Global Looper: Global action shortcut.")
 
-                    # Button 7 Release
                     elif i == 6:
                         send_midi(0xB0, 16, 0)
                         print("FX 1 Off")
 
-                    # Button 8 Release
                     elif i == 7:
                         send_midi(0xB0, 17, 0)
                         print("FX 2 Off")
