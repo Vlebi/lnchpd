@@ -4,7 +4,7 @@ A compact, custom-designed USB-MIDI controller built for live DJ performance, sa
 
 ## Features
 
-- **USB-MIDI:** Works out of the box with any DAW without requiring custom drivers (I think so).
+- **USB-MIDI:** Class-compliant, so no host drivers are needed. Runs on native MicroPython with the `usb-device-midi` library.
 - **Multi-Page:** 4 dynamic performance pads that switch their uses by paging, providing lots of features from a compact size.
 - **4-Track Looper:** Dedicated loop page where each pad handles its own loop track (Record, Playback, Stop, and Long-Press Erase). Supports cross-page recording.
 
@@ -17,16 +17,16 @@ A compact, custom-designed USB-MIDI controller built for live DJ performance, sa
 | Page | Mode | Function |
 |------|------|----------|
 | 0 | Drums | General MIDI drum map (Kick, Snare, Closed Hi-Hat, Clap) |
-| 1 | Samples | Sample triggers |
+| 1 | Sound FX | Sample triggers |
 | 2 | 4-Track Looper | Control independent loop tracks 1 to 4 |
-| 3 | Synth / Piano | Monophonic and polyphonic melodic scale leads |
+| 3 | Synth / Piano | Four melodic notes (C4, D4, E4, G4) |
 
 | Button | GPIO | Function |
 |--------|------|----------|
-| Button 5 | GPIO 4 | Page Switcher (cycles through Drums, Samples, Looper, and Synth) |
+| Button 5 | GPIO 4 | Page Switcher (cycles through Drums, Sound FX, Looper, and Synth) |
 | Button 6 | GPIO 5 | Global Looper Command (long press to wipe all tracks globally) |
-| Button 7 | GPIO 6 | FX Control 1 (sends Control Change CC 16) |
-| Button 8 | GPIO 7 | FX Control 2 (sends Control Change CC 17) |
+| Button 7 | GPIO 6 | FX Control 1 (momentary, sends Control Change CC 16) |
+| Button 8 | GPIO 7 | FX Control 2 (momentary, sends Control Change CC 17) |
 
 ## Bill of Materials (BOM)
 
@@ -40,7 +40,8 @@ A compact, custom-designed USB-MIDI controller built for live DJ performance, sa
 
 ## Getting Started and Firmware Installation
 
-1. Flash MicroPython onto the Pico.
+1. Flash MicroPython 1.23 or newer onto the Pico.
 2. Connect your Pico via USB.
-3. Copy the `main.py` script and save it directly onto the Pico as `main.py` so it boots automatically.
-4. Open your music software's MIDI settings, enable the Pico as an active input device, and map it.
+3. Install the MIDI library, which is not built into MicroPython: `mpremote mip install usb-device-midi` (or copy this repo's `lib/` folder onto the Pico).
+4. Copy the `main.py` script and save it directly onto the Pico as `main.py` so it boots automatically.
+5. Open your music software's MIDI settings, enable the Pico as an active input device, and map it.
